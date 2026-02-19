@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Login / Création compte</title>
+
+    <!-- Police moderne -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+
+    <!-- Style -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <h2>Login / Création de compte</h2>
+
+    {% if msg %}
+        <p style="color:red">{{ msg }}</p>
+    {% endif %}
+
+    <form method="post">
+        <input type="text" name="username" placeholder="Nom d'utilisateur" required><br>
+
+        <input type="password" name="password" placeholder="Mot de passe" required><br>
+
+        <button type="submit" name="action" value="login">
+            Se connecter
+        </button>
+
+        <button type="submit" name="action" value="create">
+            Créer un compte
+        </button>
+    </form>
+
+    <!-- 🔐 Mot de passe oublié -->
+    <div style="margin-top: 15px;">
+        <a href="/forgot_password" style="color: black; text-decoration: none;">
+            Mot de passe oublié ?
+        </a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Secure Chat</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <h2>🔐 Secure Messaging</h2>
+
+    <form method="post" class="chat-form">
+        <input type="text" name="username" placeholder="Your username" required>
+        <input type="text" name="target" placeholder="Send to (username)" required>
+
+        <select name="cipher">
+            <option value="caesar">Caesar</option>
+            <option value="vigenere">Vigenère</option>
+            <option value="substitution">Substitution</option>
+            <option value="transposition">Transposition</option>
+        </select>
+
+        <input type="text" name="key" placeholder="Encryption key" required>
+        <small class="hint">
+            Caesar → number | Vigenère → word | Substitution → 26 letters | Transposition → number
+        </small>
+
+        <textarea name="message" placeholder="Type your message..." required></textarea>
+
+        <button type="submit">Send 🔒</button>
+    </form>
+
+    <div class="messages">
+        <h3>📩 Received Messages</h3>
+        <ul>
+            {% for msg in messages %}
+                <li>{{ msg }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+
+</body>
+</html>

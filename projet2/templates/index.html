@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Secure Chat</title>
+
+    <!-- Police moderne -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+
+    <!-- Style -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div style="text-align:right;">
+    <span>Connecté : {{ username }}</span>
+    <a href="/logout">
+        <button>Déconnexion</button>
+    </a>
+</div>
+<hr>
+
+<div class="container">
+
+    <h2>🔐 Secure Messaging App</h2>
+
+    <!-- ================= FORMULAIRE ================= -->
+    <form method="post" class="chat-form">
+
+        <!-- USER INFO -->
+        <input type="text" name="username" placeholder="Your username" required>
+        <input type="text" name="target" placeholder="Send to (username)" required>
+
+        <!-- CIPHER CHOICE -->
+        <select name="cipher">
+            <option value="caesar">Caesar</option>
+            <option value="vigenere">Vigenère</option>
+            <option value="substitution">Substitution</option>
+            <option value="transposition">Transposition</option>
+            <option value="rsa">RSA</option>
+        </select>
+
+        <!-- LANGUAGE (Task 1) -->
+        <select name="language">
+            <option value="en">English</option>
+            <option value="fr">French</option>
+            <option value="ar">Arabic</option>
+        </select>
+
+        <!-- KEY -->
+        <input type="text" name="key" placeholder="Encryption key (ignored for Break Caesar)">
+
+        <!-- MESSAGE -->
+        <input type="text" name="message" placeholder="Message or Caesar cipher text" required>
+
+        <!-- ACTION BUTTONS -->
+        <div class="buttons">
+            <button type="submit" name="action" value="send">
+                📤 Send Encrypted
+            </button>
+
+            <button type="submit" name="action" value="break_caesar">
+                🔓 Break Caesar
+            </button>
+        </div>
+
+    </form>
+
+    <hr>
+
+    <!-- ================= RESULTATS ================= -->
+    <h3>📨 Messages & Results</h3>
+
+    <ul class="messages">
+        {% for msg in messages %}
+            <li>{{ msg }}</li>
+        {% endfor %}
+    </ul>
+
+</div>
+<script>
+    var socket = io();
+
+    // Connecte l'utilisateur
+    socket.emit("connect_user", {"username": "{{ username }}"});
+
+    // Écoute les messages entrants
+    socket.on("receive_message", function(data) {
+        const ul = document.querySelector(".messages");
+        const li = document.createElement("li");
+        li.textContent = data.from + " → " + data.message;
+        ul.appendChild(li);
+    });
+
+    // Émettre message quand on clique "send"
+    const form = document.querySelector(".chat-form");
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const target = form.querySelector("input[name='target']").value;
+        const message = form.querySelector("input[name='message']").value;
+        const sender = "{{ username }}";
+
+        socket.emit("send_message", {
+            "from": sender,
+            "to": target,
+            "message": message
+        });
+
+        form.message.value = "";
+    });
+</script>
+
+
+</body>
+</html>
